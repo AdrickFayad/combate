@@ -5,12 +5,12 @@ public class Champions {
 	private int life;
 	private int attack;
 	private int armor;
+	private int damage;
 	
-	
-	public Champion () {
+	public Champions () {
 		
 	}
-	public Champion (String name, int life, int attack, int armor) {
+	public Champions (String name, int life, int attack, int armor) {
 		this.name = name;
 		this.life = life;
 		this.attack = attack;
@@ -19,9 +19,7 @@ public class Champions {
 	public String getName() {
 		return name;
 	}
-	public void setName(String name) {
-		this.name = name;
-	}
+
 	public int getLife() {
 		return life;
 	}
@@ -29,25 +27,29 @@ public class Champions {
 	public int getAttack() {
 		return attack;
 	}
-	public void setAttack(int attack) {
-		this.attack = attack;
-	}
+
 	public int getArmor() {
 		return armor;
 	}
-	public void setArmor(int armor) {
-		this.armor = armor;
-	}
 	
-	public void Champion (String name, int life, int damage, int armor) {
-		
-	}
-	
-	public void takeDamage () {
-		damage = attack - armor;
-		if (damage <=0) {
+	public void takeDamage (Champions other) {
+		int damage = other.getAttack()- this.armor;
+		if (damage <1) {
 			damage = 1;
 		}
+		this.life -= damage;
+		if (this.life <0) {
+			this.life = 0;
+		}
 	}
+	public String status() {
+		if (this.life==0) {
+			return name + " : " + life + " de vida (morreu)";
+		} else {
+			return name + " : " + life + " de vida";
+		}
+	}
+	
+	
 
 }
